@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>O Segredo do Universo</title>
+        <link href="../../assets/css/styles.css" rel="stylesheet">
+        <script data-goatcounter="https://gabrielcbomfim.goatcounter.com/count"
+                async src="//gc.zgo.at/count.js"></script>
+    </head>
+    <body>
+        <div class="page-layout">
+            <main class="right-panel">
+                <section class="content-panel" style="text-align: justify;">
+                    <h2>O Segredo do Universo</h2>
+
+                    <blockquote>"A filosofia está escrita neste grandíssimo livro que continuamente se abre diante dos nossos olhos (quero dizer, o Universo), mas não se pode compreender se primeiro não se aprende a entender a língua e a conhecer os caracteres em que está escrito. Ele está escrito em língua matemática, e os caracteres são triângulos, circunferências e outras figuras geométricas, sem os quais é impossível entender humanamente uma palavra dele; sem estes, é um andar em vão por um labirinto escuro."</blockquote>
+
+                    <p style="text-align: right;">— <a href="https://pt.wikipedia.org/wiki/Galileu_Galilei">Galileu</a></p>
+
+                    <blockquote>“A Matemática, olhada corretamente, possui não apenas verdade, mas suprema beleza, uma beleza fria e austera, como aquela da escultura, sem apelo a qualquer parte de nossa natureza mais fraca, sem as encantadoras armadilhas da pintura ou da música, mas sublimemente pura, e capaz de uma rigorosa perfeição que somente a maior das artes pode exibir”</blockquote>
+
+                    <p style="text-align: right;">— <a href="https://pt.wikipedia.org/wiki/Bertrand_Russell">Bertrand Russell</a></p>
+
+                    <blockquote>“A própria natureza da matemática abstrata parece abrir uma porta para a compreensão da estrutura fundamental da realidade; os fenômenos elementares não são coisas no sentido cotidiano, mas sim formas matemáticas e simetrias.”</blockquote>
+
+                    <p style="text-align: right;">— <a href="https://pt.wikipedia.org/wiki/Werner_Heisenberg">Heisenberg</a></p>
+
+                    <section class="comments" aria-labelledby="comments-title">
+                        <h2 id="comments-title">Comentários</h2>
+                        <div id="giscus-comments"></div>
+                    </section>
+
+                    <p><a id="home-link" href="../../textos/">Voltar para a página de textos</a></p>
+                </section>
+            </main>
+        </div>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const lang = params.get('lang') || 'pt';
+            const homeMap = {
+                'pt': '../../textos/',
+                'en': '../../en/textos/',
+                'fr': '../../fr/textos/'
+            };
+            const homeText = {
+                'pt': 'Voltar para a página de textos',
+                'en': 'Back to the texts page',
+                'fr': 'Retour à la page des textes'
+            };
+            document.getElementById('home-link').href = homeMap[lang] || homeMap.pt;
+            document.getElementById('home-link').textContent = homeText[lang] || homeText.pt;
+
+            const commentsText = {
+                'pt': 'Comentários',
+                'en': 'Comments',
+                'fr': 'Commentaires'
+            };
+            const commentsTitle = document.getElementById('comments-title');
+            commentsTitle.textContent = commentsText[lang] || commentsText.pt;
+
+            const giscus = document.createElement('script');
+            giscus.src = 'https://giscus.app/client.js';
+            giscus.dataset.repo = 'gabrielcbomfim/gabrielcbomfim.github.io';
+            giscus.dataset.repoId = 'R_kgDOUS1XRw';
+            giscus.dataset.category = 'General';
+            giscus.dataset.categoryId = 'DIC_kwDOUS1XR84DHM-v';
+            giscus.dataset.mapping = 'pathname';
+            giscus.dataset.strict = '0';
+            giscus.dataset.reactionsEnabled = '1';
+            giscus.dataset.emitMetadata = '0';
+            giscus.dataset.inputPosition = 'bottom';
+            giscus.dataset.theme = 'light';
+            giscus.dataset.lang = lang === 'en' || lang === 'fr' ? lang : 'pt';
+            giscus.dataset.loading = 'lazy';
+            giscus.crossOrigin = 'anonymous';
+            giscus.async = true;
+            document.getElementById('giscus-comments').appendChild(giscus);
+        </script>
+    </body>
+</html>
